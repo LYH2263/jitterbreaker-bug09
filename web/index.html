@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><title>jitterbreaker</title>
+<link rel="stylesheet" href="/style.css"/></head><body>
+<header><h1>客户端熔断抖动聚合</h1><p>jitterd · 端口 8222</p></header>
+<main>
+<section><h2>汇总</h2><pre id="stats">…</pre></section>
+<section><h2>目标</h2><pre id="targets">[]</pre></section>
+<section><h2>注册</h2><input id="reg-name" value="payments-api"/><button id="btn-register">注册</button></section>
+<section><h2>试调用</h2><input id="trial-target" value="payments-api"/>
+<input type="checkbox" id="trial-fail"/> 失败 <button id="btn-trial">执行</button><pre id="trial-out"></pre></section>
+</main><script src="/app.js"></script></body></html>
