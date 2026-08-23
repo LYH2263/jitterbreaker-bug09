@@ -81,10 +81,10 @@ func (b *Breaker) allow(ctx context.Context) (bool, time.Duration, error) {
 			b.mu.Unlock()
 			return false, time.Until(b.nextProbe), errs.ErrProbeDenied
 		}
-		b.mu.Unlock()
-		runtime.Gosched()
-		runtime.Gosched()
-		b.mu.Lock()
+		// Reserve the probe slot while still holding the lock: the check and
+		// the increment must be one atomic critical section, otherwise two
+		// concurrent Execute calls on the same half-open target both observe
+		// the slot as free and both pass — busting HalfOpenMax.
 		b.halfOpenInFlight++
 		b.mu.Unlock()
 		return true, 0, nil
